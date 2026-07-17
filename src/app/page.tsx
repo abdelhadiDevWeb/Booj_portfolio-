@@ -79,17 +79,23 @@ function HomeContent() {
     ]
   };
 
-  const projects = [
+  const projects: {
+    title: string;
+    description: string;
+    tech: string[];
+    links: { website?: string; download?: string };
+    image?: string;
+    images?: string[];
+    featured?: boolean;
+  }[] = [
     {
-      title: t.projects.titles.mazadclick,
-      description: t.projects.descriptions.mazadclick,
-      tech: [t.projects.technologies.reactjs, t.projects.technologies.nodejs, t.projects.technologies.mongodb, t.projects.technologies.socketio, t.projects.technologies.reactnative],
+      title: t.projects.titles.carsure,
+      description: t.projects.descriptions.carsure,
+      tech: [t.projects.technologies.nextjs, t.projects.technologies.nodejs, t.projects.technologies.mongodb, t.projects.technologies.tailwindcss],
       links: {
-        website: "https://mazad.click/",
-        seller: "https://mazad.click/seller/",
-        admin: "https://mazad.click/admin"
+        website: "https://carsure.dz"
       },
-      image: "/ma.png",
+      image: "/carsure.png",
       featured: true
     },
     {
@@ -103,13 +109,23 @@ function HomeContent() {
       featured: true
     },
     {
-      title: t.projects.titles.autoparts,
-      description: t.projects.descriptions.autoparts,
-      tech: [t.projects.technologies.reactjs, t.projects.technologies.nodejs, t.projects.technologies.mongodb, t.projects.technologies.ml],
+      title: t.projects.titles.dzmarket,
+      description: t.projects.descriptions.dzmarket,
+      tech: [t.projects.technologies.nextjs, t.projects.technologies.nodejs, t.projects.technologies.mongodb, t.projects.technologies.tailwindcss],
       links: {
-        website: "https://autoparts-pi.vercel.app/"
+        website: "https://front-labo.vercel.app/home"
       },
-      image: "/autoI.png"
+      image: "/dzmarket.png"
+    },
+    {
+      title: t.projects.titles.docnet,
+      description: t.projects.descriptions.docnet,
+      tech: [t.projects.technologies.reactnative, t.projects.technologies.nodejs, t.projects.technologies.socketio, t.projects.technologies.mongodb],
+      links: {
+        download: "https://expo.dev/accounts/boojaaa/projects/docnet/builds/1124e7c5-e4be-463d-80d9-221404bbe297"
+      },
+      images: ["/docnet1.png", "/docnet2.png", "/docnet3.png", "/docnet4.png"],
+      featured: true
     }
   ];
 
@@ -1113,14 +1129,30 @@ function HomeContent() {
             {projects.map((project, index) => (
               <div key={index} className={`scroll-reveal glass rounded-xl sm:rounded-2xl overflow-hidden hover-3d group hover:scale-[1.02] hover:shadow-2xl hover:shadow-purple-500/20 transition-all duration-500 ${project.featured ? 'lg:col-span-1' : ''}`}>
                 <div className="relative h-40 xs:h-48 sm:h-56 md:h-64 overflow-hidden">
+                  {project.images ? (
+                    <div className="flex h-full gap-1 bg-slate-900">
+                      {project.images.map((img, imgIndex) => (
+                        <div key={imgIndex} className="relative flex-1 overflow-hidden">
+                          <Image
+                            src={img}
+                            alt={`${project.title} screenshot ${imgIndex + 1}`}
+                            width={230}
+                            height={512}
+                            className="w-full h-full object-cover object-top group-hover:scale-110 transition-transform duration-500"
+                          />
+                        </div>
+                      ))}
+                    </div>
+                  ) : (
           <Image
-                    src={project.image}
+                    src={project.image!}
                     alt={project.title}
                     width={400}
                     height={300}
                     className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
+                  )}
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent pointer-events-none"></div>
                   {project.featured && (
                     <div className="absolute top-4 left-4 bg-gradient-to-r from-cyan-500 to-purple-600 text-white px-3 py-1 rounded-full text-sm font-semibold animate-pulse-glow">
                       {t.projects.featured}
@@ -1145,13 +1177,23 @@ function HomeContent() {
                         <span className="text-lg">→</span>
                       </Link>
                     )}
+                    {project.links.download && (
+                      <Link 
+                        href={project.links.download} 
+                        target="_blank"
+                        className="bg-gradient-to-r from-cyan-500 to-aqua-600 text-white px-6 py-2.5 rounded-lg text-sm font-semibold transition-all duration-300 hover:scale-105 hover:shadow-lg hover:shadow-cyan-500/50 flex items-center gap-2"
+                      >
+                        {t.projects.buttons.download}
+                        <span className="text-lg">↓</span>
+                      </Link>
+                    )}
                   </div>
                 </div>
               </div>
             ))}
             
             {/* More Projects Card */}
-            <div className="scroll-reveal glass rounded-2xl p-8 flex flex-col items-center justify-center text-center hover-3d group">
+            <div className="scroll-reveal glass rounded-2xl p-8 flex flex-col items-center justify-center text-center hover-3d group w-full md:col-span-2">
               <div className="mb-6">
                 <div className="w-16 h-16 bg-gradient-to-r from-aqua-500 to-teal-600 rounded-full flex items-center justify-center mb-4 mx-auto animate-pulse-glow">
                   <Github size={32} className="text-white" />
@@ -1293,6 +1335,56 @@ function HomeContent() {
                         </div>
                         <div className="px-2 sm:px-3 py-1 bg-indigo-500/20 rounded-full border border-indigo-500/30 group-hover/timeline:bg-indigo-500/30 group-hover/timeline:border-indigo-500/50 transition-all duration-300 flex-shrink-0">
                           <span className="text-indigo-300 text-xs font-semibold whitespace-nowrap">{t.education.diploma.period}</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  
+                  {/* Marketing Licence */}
+                  <div className="relative pl-10 group/timeline">
+                    <div className="absolute left-0 top-0 bottom-0 w-0.5 bg-gradient-to-b from-purple-500 via-indigo-500 to-transparent group-hover/timeline:w-1 transition-all duration-500"></div>
+                    <div className="absolute -left-3 top-0 w-6 h-6 bg-gradient-to-r from-purple-500 to-indigo-600 rounded-full shadow-lg shadow-purple-500/50 group-hover/timeline:scale-125 group-hover/timeline:shadow-xl group-hover/timeline:shadow-purple-500/70 transition-all duration-500">
+                      <GraduationCap size={14} className="text-white absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 z-10" />
+                      <div className="absolute inset-1 bg-white rounded-full opacity-0 group-hover/timeline:opacity-30 transition-opacity duration-500"></div>
+                    </div>
+                    {/* Pulsing ring effect */}
+                    <div className="absolute -left-3 top-0 w-6 h-6 rounded-full border-2 border-purple-400/50 animate-ping opacity-0 group-hover/timeline:opacity-100"></div>
+                    <div className="glass p-4 sm:p-5 rounded-lg sm:rounded-xl border border-purple-500/20 group-hover/timeline:border-purple-500/50 group-hover/timeline:scale-[1.02] group-hover/timeline:shadow-xl group-hover/timeline:shadow-purple-500/20 transition-all duration-500 relative overflow-hidden">
+                      {/* Shimmer effect */}
+                      <div className="absolute inset-0 bg-gradient-to-r from-transparent via-purple-400/10 to-transparent -translate-x-full group-hover/timeline:translate-x-full transition-transform duration-1000"></div>
+                      <div className="flex flex-col sm:flex-row items-start sm:items-start justify-between gap-2 sm:gap-4 mb-2">
+                        <div className="flex-1 min-w-0">
+                          <h4 className="font-bold text-white text-base sm:text-lg mb-1 group-hover/timeline:text-purple-300 transition-colors duration-300">{t.education.marketing.title}</h4>
+                          <p className="text-purple-400 font-medium mb-1 text-sm sm:text-base group-hover/timeline:text-purple-300 transition-colors duration-300">{t.education.marketing.field}</p>
+                          <p className="text-white/60 text-xs sm:text-sm group-hover/timeline:text-white/70 transition-colors duration-300">{t.education.marketing.institution}</p>
+                        </div>
+                        <div className="px-2 sm:px-3 py-1 bg-purple-500/20 rounded-full border border-purple-500/30 group-hover/timeline:bg-purple-500/30 group-hover/timeline:border-purple-500/50 transition-all duration-300 flex-shrink-0">
+                          <span className="text-purple-300 text-xs font-semibold whitespace-nowrap">{t.education.marketing.period}</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  
+                  {/* CCNA 2 Certification */}
+                  <div className="relative pl-10 group/timeline">
+                    <div className="absolute left-0 top-0 bottom-0 w-0.5 bg-gradient-to-b from-teal-500 via-cyan-500 to-transparent group-hover/timeline:w-1 transition-all duration-500"></div>
+                    <div className="absolute -left-3 top-0 w-6 h-6 bg-gradient-to-r from-teal-500 to-cyan-600 rounded-full shadow-lg shadow-teal-500/50 group-hover/timeline:scale-125 group-hover/timeline:shadow-xl group-hover/timeline:shadow-teal-500/70 transition-all duration-500">
+                      <Award size={14} className="text-white absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 z-10" />
+                      <div className="absolute inset-1 bg-white rounded-full opacity-0 group-hover/timeline:opacity-30 transition-opacity duration-500"></div>
+                    </div>
+                    {/* Pulsing ring effect */}
+                    <div className="absolute -left-3 top-0 w-6 h-6 rounded-full border-2 border-teal-400/50 animate-ping opacity-0 group-hover/timeline:opacity-100"></div>
+                    <div className="glass p-4 sm:p-5 rounded-lg sm:rounded-xl border border-teal-500/20 group-hover/timeline:border-teal-500/50 group-hover/timeline:scale-[1.02] group-hover/timeline:shadow-xl group-hover/timeline:shadow-teal-500/20 transition-all duration-500 relative overflow-hidden">
+                      {/* Shimmer effect */}
+                      <div className="absolute inset-0 bg-gradient-to-r from-transparent via-teal-400/10 to-transparent -translate-x-full group-hover/timeline:translate-x-full transition-transform duration-1000"></div>
+                      <div className="flex flex-col sm:flex-row items-start sm:items-start justify-between gap-2 sm:gap-4 mb-2">
+                        <div className="flex-1 min-w-0">
+                          <h4 className="font-bold text-white text-base sm:text-lg mb-1 group-hover/timeline:text-teal-300 transition-colors duration-300">{t.education.ccna.title}</h4>
+                          <p className="text-teal-400 font-medium mb-1 text-sm sm:text-base group-hover/timeline:text-teal-300 transition-colors duration-300">{t.education.ccna.field}</p>
+                          <p className="text-white/60 text-xs sm:text-sm group-hover/timeline:text-white/70 transition-colors duration-300">{t.education.ccna.institution}</p>
+                        </div>
+                        <div className="px-2 sm:px-3 py-1 bg-teal-500/20 rounded-full border border-teal-500/30 group-hover/timeline:bg-teal-500/30 group-hover/timeline:border-teal-500/50 transition-all duration-300 flex-shrink-0">
+                          <span className="text-teal-300 text-xs font-semibold whitespace-nowrap">{t.education.ccna.period}</span>
                         </div>
                       </div>
                     </div>

@@ -126,6 +126,7 @@ export interface Translation {
       seller: string;
       admin: string;
       github: string;
+      download: string;
     };
     more: {
       title: string;
@@ -133,14 +134,16 @@ export interface Translation {
       button: string;
     };
     titles: {
-      mazadclick: string;
+      carsure: string;
       vetodiag: string;
-      autoparts: string;
+      dzmarket: string;
+      docnet: string;
     };
     descriptions: {
-      mazadclick: string;
+      carsure: string;
       vetodiag: string;
-      autoparts: string;
+      dzmarket: string;
+      docnet: string;
     };
     technologies: {
       reactjs: string;
@@ -188,6 +191,18 @@ export interface Translation {
     title: string;
     description: string;
     diploma: {
+      title: string;
+      institution: string;
+      field: string;
+      period: string;
+    };
+    marketing: {
+      title: string;
+      institution: string;
+      field: string;
+      period: string;
+    };
+    ccna: {
       title: string;
       institution: string;
       field: string;
@@ -425,7 +440,8 @@ export const translations: Record<string, Translation> = {
         demo: "Live Demo",
         seller: "Seller Panel",
         admin: "Admin Panel",
-        github: "Visit GitHub"
+        github: "Visit GitHub",
+        download: "Download App"
       },
       more: {
         title: "More Projects",
@@ -433,14 +449,16 @@ export const translations: Record<string, Translation> = {
         button: "Visit GitHub"
       },
       titles: {
-        mazadclick: "MazadClick",
+        carsure: "CarSure DZ",
         vetodiag: "VetoDiag Pro",
-        autoparts: "AutoParts Intelligence"
+        dzmarket: "DzMarket",
+        docnet: "DocNet"
       },
       descriptions: {
-        mazadclick: "Revolutionary online auction platform with advanced bidding algorithms and real-time notifications",
+        carsure: "The first platform in Algeria to buy and sell trusted used cars, verified and certified by expert workshops",
         vetodiag: "AI-powered veterinary clinic management with smart diagnosis and automated workflows",
-        autoparts: "Smart automotive parts catalog with ML-powered search and inventory optimization"
+        dzmarket: "Algerian startup marketplace that lets analysis laboratories buy their supplies online from major suppliers",
+        docnet: "Social media mobile app exclusively for doctors to share images and have professional discussions"
       },
       technologies: {
         reactjs: "React.js",
@@ -488,6 +506,18 @@ export const translations: Record<string, Translation> = {
         institution: "Technical Institute",
         field: "App & Web Development",
         period: "Completed"
+      },
+      marketing: {
+        title: "Bachelor's Degree (Licence)",
+        institution: "University",
+        field: "Marketing",
+        period: "3 Years"
+      },
+      ccna: {
+        title: "CCNA 2 Certification",
+        institution: "Technical Institute",
+        field: "Cisco Networking",
+        period: "Certified"
       },
       internships: {
         seall: {
@@ -711,7 +741,8 @@ export const translations: Record<string, Translation> = {
         demo: "Démo Live",
         seller: "Panneau Vendeur",
         admin: "Panneau Admin",
-        github: "Visiter GitHub"
+        github: "Visiter GitHub",
+        download: "Télécharger l'App"
       },
       more: {
         title: "Plus de Projets",
@@ -719,14 +750,16 @@ export const translations: Record<string, Translation> = {
         button: "Visiter GitHub"
       },
       titles: {
-        mazadclick: "MazadClick",
+        carsure: "CarSure DZ",
         vetodiag: "VetoDiag Pro",
-        autoparts: "AutoParts Intelligence"
+        dzmarket: "DzMarket",
+        docnet: "DocNet"
       },
       descriptions: {
-        mazadclick: "Plateforme d'enchères en ligne révolutionnaire avec algorithmes d'enchères avancés et notifications temps réel",
+        carsure: "La première plateforme en Algérie pour acheter et vendre des véhicules d'occasion certifiés, vérifiés par des ateliers experts",
         vetodiag: "Gestion de clinique vétérinaire alimentée par IA avec diagnostic intelligent et flux de travail automatisés",
-        autoparts: "Catalogue de pièces automobiles intelligent avec recherche ML et optimisation d'inventaire"
+        dzmarket: "Startup algérienne : marketplace permettant aux laboratoires d'analyses d'acheter leurs fournitures en ligne auprès de grands fournisseurs",
+        docnet: "Application mobile de réseau social réservée exclusivement aux médecins pour partager des images et échanger entre professionnels"
       },
       technologies: {
         reactjs: "React.js",
@@ -774,6 +807,18 @@ export const translations: Record<string, Translation> = {
         institution: "Institut Technique",
         field: "Développement d'Applications & Web",
         period: "Terminé"
+      },
+      marketing: {
+        title: "Licence en Marketing",
+        institution: "Université",
+        field: "Marketing",
+        period: "3 Ans"
+      },
+      ccna: {
+        title: "Certification CCNA 2",
+        institution: "Institut Technique",
+        field: "Réseaux Cisco",
+        period: "Certifié"
       },
       internships: {
         seall: {
@@ -997,7 +1042,8 @@ export const translations: Record<string, Translation> = {
         demo: "عرض مباشر",
         seller: "لوحة البائع",
         admin: "لوحة الإدارة",
-        github: "زيارة GitHub"
+        github: "زيارة GitHub",
+        download: "تحميل التطبيق"
       },
       more: {
         title: "المزيد من المشاريع",
@@ -1005,14 +1051,16 @@ export const translations: Record<string, Translation> = {
         button: "زيارة GitHub"
       },
       titles: {
-        mazadclick: "مزاد كليك",
+        carsure: "CarSure DZ",
         vetodiag: "فيتو دياج برو",
-        autoparts: "ذكاء قطع السيارات"
+        dzmarket: "DzMarket",
+        docnet: "DocNet"
       },
       descriptions: {
-        mazadclick: "منصة مزادات إنترنت ثورية مع خوارزميات مزايدة متقدمة وإشعارات فورية",
+        carsure: "أول منصة في الجزائر لشراء وبيع سيارات مستعملة موثوقة، تم فحصها واعتمادها من طرف ورشات خبيرة",
         vetodiag: "إدارة عيادة بيطرية مدعومة بالذكاء الاصطناعي مع تشخيص ذكي وسير عمل آلي",
-        autoparts: "كتالوج قطع غيار السيارات الذكي مع بحث مدعوم بالتعلم الآلي وتحسين المخزون"
+        dzmarket: "شركة ناشئة جزائرية: منصة تتيح لمخابر التحاليل شراء مستلزماتها عبر الإنترنت من كبار الموردين",
+        docnet: "تطبيق شبكة اجتماعية خاص بالأطباء فقط لمشاركة الصور وإجراء نقاشات مهنية"
       },
       technologies: {
         reactjs: "React.js",
@@ -1060,6 +1108,18 @@ export const translations: Record<string, Translation> = {
         institution: "معهد تقني",
         field: "تطوير التطبيقات والويب",
         period: "مكتمل"
+      },
+      marketing: {
+        title: "ليسانس في التسويق",
+        institution: "الجامعة",
+        field: "التسويق",
+        period: "3 سنوات"
+      },
+      ccna: {
+        title: "شهادة CCNA 2",
+        institution: "معهد تقني",
+        field: "شبكات Cisco",
+        period: "معتمد"
       },
       internships: {
         seall: {
