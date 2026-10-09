@@ -93,7 +93,8 @@ function HomeContent() {
       description: t.projects.descriptions.carsure,
       tech: [t.projects.technologies.nextjs, t.projects.technologies.nodejs, t.projects.technologies.mongodb, t.projects.technologies.tailwindcss],
       links: {
-        website: "https://carsure.dz"
+        website: "https://carsure.dz",
+        download: "https://expo.dev/accounts/boojaaa/projects/app_car/builds/fe2ac503-3f70-4f58-a66b-b01f5b7ab229"
       },
       image: "/carsure.png",
       featured: true
@@ -113,7 +114,8 @@ function HomeContent() {
       description: t.projects.descriptions.dzmarket,
       tech: [t.projects.technologies.nextjs, t.projects.technologies.nodejs, t.projects.technologies.mongodb, t.projects.technologies.tailwindcss],
       links: {
-        website: "https://front-labo.vercel.app/home"
+        website: "https://dzlabmarket.com/",
+        download: "https://expo.dev/accounts/boojaaa/projects/mobile_app/builds/ddac671b-a95c-4d88-9a33-04313e7c3c0b"
       },
       image: "/dzmarket.png"
     },

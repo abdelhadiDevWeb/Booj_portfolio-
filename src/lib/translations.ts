@@ -514,8 +514,8 @@ export const translations: Record<string, Translation> = {
         period: "3 Years"
       },
       ccna: {
-        title: "CCNA 2 Certification",
-        institution: "Technical Institute",
+        title: "CCNA Certification",
+        institution: "Institut National de l'Audiovisuel",
         field: "Cisco Networking",
         period: "Certified"
       },
@@ -815,8 +815,8 @@ export const translations: Record<string, Translation> = {
         period: "3 Ans"
       },
       ccna: {
-        title: "Certification CCNA 2",
-        institution: "Institut Technique",
+        title: "Certification CCNA",
+        institution: "Institut National de l'Audiovisuel",
         field: "Réseaux Cisco",
         period: "Certifié"
       },
@@ -1116,8 +1116,8 @@ export const translations: Record<string, Translation> = {
         period: "3 سنوات"
       },
       ccna: {
-        title: "شهادة CCNA 2",
-        institution: "معهد تقني",
+        title: "شهادة CCNA",
+        institution: "المعهد الوطني للسمعي البصري",
         field: "شبكات Cisco",
         period: "معتمد"
       },
